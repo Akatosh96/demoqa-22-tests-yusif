@@ -9,14 +9,9 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 
-public class RegistrationTests {
+public class RegistrationTests extends TestBase {
 
-    @BeforeAll
-    static void beforeAll() {
-        Configuration.baseUrl = "https://demoqa.com";
-        Configuration.browserSize = "1920x1080";
-        // Configuration.holdBrowserOpen = true;  // видно, но закомментировано
-    }
+
 
     @Test
     void successfulRegistrationTest() {
