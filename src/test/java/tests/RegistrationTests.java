@@ -1,6 +1,8 @@
 package tests;
 
+import Pages.RegistrationPage;
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -13,18 +15,22 @@ public class RegistrationTests extends TestBase {
 
 
 
+
     @Test
     void successfulRegistrationTest() {
 
-        String userName = "Alex";
         open("/automation-practice-form");
         $(".practice-form-wrapper").shouldHave(text("Student Registration Form"));
         executeJavaScript("$('#fixedban').remove();");
         executeJavaScript("$('footer').remove();");
 
-        $("#firstName").setValue(userName);
-        $("#lastName").setValue("Egorov");
-        $("#userEmail").setValue("alex@egorov.com");
+
+
+        new RegistrationPage().setFirstName("Joseph");
+        new RegistrationPage().setLastName("Arrington");
+        new RegistrationPage().setEmail("joseph@arrington");
+
+
         $("#genterWrapper").$(byText("Other")).click(); // best
         $("#userNumber").setValue("1234567890");
         $("#dateOfBirthInput").click();
